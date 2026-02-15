@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCMCKVIE Donation Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg, #000000, #1a0000);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.container{
+  width:95%;
+  max-width:420px;
+  background:#111111;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 0 40px rgba(255,0,0,0.3);
+  border:1px solid rgba(255,0,0,0.2);
+}
+
+.logo{
+  text-align:center;
+  font-size:22px;
+  font-weight:600;
+  margin-bottom:25px;
+  color:#ff2e2e;
+  letter-spacing:1px;
+}
+
+input,select,button{
+  width:100%;
+  padding:12px;
+  margin:12px 0;
+  border-radius:10px;
+  border:none;
+  font-size:14px;
+}
+
+input,select{
+  background:#1e1e1e;
+  color:#ffffff;
+  border:1px solid #333;
+}
+
+input::placeholder{
+  color:#888;
+}
+
+select{
+  color:#fff;
+}
+
+button{
+  background: linear-gradient(135deg, #ff0000, #990000);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 0 20px rgba(255,0,0,0.5);
+}
+
+button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 30px rgba(255,0,0,0.8);
+}
+
+.popup{
+  position:fixed;
+  top:20px;
+  right:20px;
+  background:#ff0000;
+  color:#fff;
+  padding:12px 20px;
+  border-radius:8px;
+  box-shadow:0 0 20px rgba(255,0,0,0.7);
+  animation:slide 0.5s ease;
+}
+
+@keyframes slide{
+  from{transform:translateX(200px);opacity:0;}
+  to{transform:translateX(0);opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">RCMCKVIE Donation Portal</div>
+
+  <input type="text" id="name" placeholder="Name">
+  <input type="number" id="amount" placeholder="Amount">
+
+  <select id="mode">
+    <option value="Online">Online</option>
+    <option value="Offline">Offline</option>
+  </select>
+
+  <button onclick="submitData()">Submit Donation</button>
+
+</div>
+
+<div id="popup"></div>
+
+<script>
+
+const WEB_URL="https://script.google.com/macros/s/AKfycbwkufPSOlK1bGH5rxYR2RYvYKixXqRIRixyGYSRUGZD9yKAKoiSfbdWDujmvScLbcOIBw/exec";
+
+function submitData(){
+
+  const name = document.getElementById("name").value;
+  const amount = document.getElementById("amount").value;
+  const mode = document.getElementById("mode").value;
+
+  if(name==="" || amount===""){
+    showPopup("Please fill all fields ⚠️");
+    return;
+  }
+
+  const data = { name, amount, mode};
+
+  fetch(WEB_URL, {
+  method: "POST",
+  body: JSON.stringify(data),
+  mode: "no-cors"
+})
+.then(() => {
+  showPopup("Donation Saved Successfully ✅");
+  document.getElementById("name").value="";
+  document.getElementById("amount").value="";
+})
+.catch(() => {
+  showPopup("Error Saving Donation ❌");
+});
+}
+
+function showPopup(msg){
+  const popup=document.getElementById("popup");
+  popup.innerHTML=`<div class="popup">${msg}</div>`;
+  setTimeout(()=>popup.innerHTML="",2000);
+}
+
+</script>
+
+</body>
+</html>
